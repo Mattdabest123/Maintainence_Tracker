@@ -99,6 +99,68 @@ def logout():
     return redirect(url_for("login"))
 
 
+@app.route("/settings")
+@login_required
+def settings():
+    return render_template("settings.html")
+
+
+@app.route("/settings/profile", methods=["POST"])
+@login_required
+def update_profile():
+    new_username = request.form["username"].strip()
+
+    db_session = get_session()
+    current_user = db_session.query(User).filter_by(username=session["username"]).first()
+
+    if new_username == current_user.username:
+        db_session.close()
+        flash("No changes made.")
+        return redirect(url_for("settings"))
+
+    already_exists = db_session.query(User).filter_by(username=new_username).first()
+    if already_exists:
+        db_session.close()
+        flash("That username is already taken.")
+        return redirect(url_for("settings"))
+
+    current_user.username = new_username
+    db_session.commit()
+    db_session.close()
+
+    session["username"] = new_username
+    flash("Username updated.")
+    return redirect(url_for("settings"))
+
+
+@app.route("/settings/password", methods=["POST"])
+@login_required
+def update_password():
+    current_password = request.form["current_password"]
+    new_password = request.form["new_password"]
+    confirm_password = request.form["confirm_password"]
+
+    db_session = get_session()
+    current_user = db_session.query(User).filter_by(username=session["username"]).first()
+
+    if not check_password_hash(current_user.password_hash, current_password):
+        db_session.close()
+        flash("Current password is incorrect.")
+        return redirect(url_for("settings"))
+
+    if new_password != confirm_password:
+        db_session.close()
+        flash("New passwords don't match.")
+        return redirect(url_for("settings"))
+
+    current_user.password_hash = generate_password_hash(new_password)
+    db_session.commit()
+    db_session.close()
+
+    flash("Password updated.")
+    return redirect(url_for("settings"))
+
+
 @app.route("/")
 @login_required
 def index():
