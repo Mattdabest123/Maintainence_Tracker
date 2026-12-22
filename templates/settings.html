@@ -22,6 +22,15 @@
 </section>
 
 <section class="fade-in">
+    <h2>🎨 Appearance</h2>
+    <p class="subtitle">Choose how the site looks.</p>
+    <form action="{{ url_for('update_theme') }}" method="post" class="theme-form">
+        <button type="submit" name="theme" value="light" class="theme-btn {{ 'active' if theme == 'light' }}">☀️ Light</button>
+        <button type="submit" name="theme" value="dark" class="theme-btn {{ 'active' if theme == 'dark' }}">🌙 Dark</button>
+    </form>
+</section>
+
+<section class="fade-in">
     <h2>🔒 Change Password</h2>
     <form action="{{ url_for('update_password') }}" method="post" class="add-form">
         <label>
@@ -37,6 +46,14 @@
             <input type="password" name="confirm_password" required>
         </label>
         <button type="submit">Update Password</button>
+    </form>
+</section>
+
+<section class="fade-in">
+    <h2>🚪 Log Out</h2>
+    <p class="subtitle">Sign out of your account on this device.</p>
+    <form action="{{ url_for('logout') }}" method="post">
+        <button type="submit" class="logout-btn">Log Out</button>
     </form>
 </section>
 {% endblock %}

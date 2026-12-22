@@ -34,6 +34,24 @@ def priority_class(priority):
 app.jinja_env.filters["priority_class"] = priority_class
 
 
+@app.context_processor
+def inject_theme():
+    """Make `theme` available in every template automatically.
+
+    A context processor runs before each render_template() call and
+    merges its return value into that template's variables, so
+    base.html can read {{ theme }} without every single route
+    remembering to pass it in by hand.
+    """
+    if "username" in session:
+        db_session = get_session()
+        user = db_session.query(User).filter_by(username=session["username"]).first()
+        db_session.close()
+        if user:
+            return {"theme": user.theme}
+    return {"theme": "light"}
+
+
 def login_required(view):
     """Redirect to the login page if nobody is logged in yet.
 
@@ -158,6 +176,23 @@ def update_password():
     db_session.close()
 
     flash("Password updated.")
+    return redirect(url_for("settings"))
+
+
+@app.route("/settings/theme", methods=["POST"])
+@login_required
+def update_theme():
+    theme = request.form.get("theme")
+    if theme not in ("light", "dark"):
+        return redirect(url_for("settings"))
+
+    db_session = get_session()
+    current_user = db_session.query(User).filter_by(username=session["username"]).first()
+    current_user.theme = theme
+    db_session.commit()
+    db_session.close()
+
+    flash(f"Switched to {theme} mode.")
     return redirect(url_for("settings"))
 
 

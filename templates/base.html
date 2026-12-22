@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ theme }}">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Maintenance Tracker{% endblock %}</title>
@@ -15,9 +15,6 @@
             {% block nav_links %}{% endblock %}
             {% if session.username %}
             <a href="{{ url_for('settings') }}" class="icon-btn" title="Settings" aria-label="Settings">⚙️</a>
-            <form action="{{ url_for('logout') }}" method="post">
-                <button type="submit" class="logout-btn">Log Out</button>
-            </form>
             {% endif %}
         </div>
     </nav>

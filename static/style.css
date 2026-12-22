@@ -22,6 +22,31 @@
     --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
 }
 
+/* Dark mode overrides the same variable names, so every rule that
+   already uses var(--color-...) adapts automatically — nothing below
+   this block needs its own dark-mode-specific styles. */
+[data-theme="dark"] {
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-border: #334155;
+
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b4fc;
+
+    --color-danger: #f87171;
+    --color-danger-hover: #fca5a5;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+html {
+    background-color: var(--color-bg);
+    transition: background-color 0.2s ease;
+}
+
 body {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     max-width: 760px;
@@ -253,6 +278,37 @@ main > section:hover {
 .add-form button:hover {
     background-color: var(--color-primary-hover);
     transform: translateY(-1px);
+}
+
+/* --- Light/dark theme toggle (Settings page) --- */
+
+.theme-form {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-btn:hover {
+    transform: translateY(-1px);
+}
+
+.theme-btn.active {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
 }
 
 .request-list {

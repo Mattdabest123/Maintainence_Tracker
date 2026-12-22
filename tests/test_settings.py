@@ -7,6 +7,28 @@ def test_settings_page_shows_the_current_username(client):
     assert b'value="TestUser"' in response.data
 
 
+def test_new_accounts_default_to_light_theme(client):
+    response = client.get("/")
+    assert b'data-theme="light"' in response.data
+
+
+def test_switching_to_dark_theme_persists_and_applies_everywhere(client):
+    response = client.post("/settings/theme", data={"theme": "dark"}, follow_redirects=True)
+    assert b"Switched to dark mode." in response.data
+
+    home_response = client.get("/")
+    assert b'data-theme="dark"' in home_response.data
+
+    requests_response = client.get("/requests")
+    assert b'data-theme="dark"' in requests_response.data
+
+
+def test_invalid_theme_value_is_ignored(client):
+    client.post("/settings/theme", data={"theme": "rainbow"})
+    response = client.get("/")
+    assert b'data-theme="light"' in response.data
+
+
 def test_update_profile_renames_the_account(client):
     response = client.post(
         "/settings/profile", data={"username": "RenamedUser"}, follow_redirects=True
