@@ -5,11 +5,18 @@ website and the command-line tool always read and write the same
 data.json file.
 """
 
-from flask import Flask, redirect, render_template, request, url_for
+from functools import wraps
+
+from flask import Flask, flash, redirect, render_template, request, session, url_for
 
 from tracker import load_requests, next_id, save_requests
 
 app = Flask(__name__)
+# A secret key is required for flash messages (the "Added request #4!"
+# banner) to work — Flask uses it to sign the session cookie that
+# carries the message across the redirect. This app only ever runs on
+# your own machine, so a fixed string is fine here.
+app.secret_key = "dev-secret-key-for-local-use-only"
 
 
 def priority_class(priority):
@@ -25,15 +32,47 @@ def priority_class(priority):
 app.jinja_env.filters["priority_class"] = priority_class
 
 
+def login_required(view):
+    """Redirect to the login page if nobody is logged in yet.
+
+    Wrapping a route with @login_required runs this check before the
+    route's own code every time that page is requested.
+    """
+
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if "username" not in session:
+            return redirect(url_for("login"))
+        return view(*args, **kwargs)
+
+    return wrapped_view
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        session["username"] = request.form["username"]
+        return redirect(url_for("index"))
+    return render_template("login.html")
+
+
 @app.route("/")
+@login_required
 def index():
+    return render_template("home.html")
+
+
+@app.route("/requests")
+@login_required
+def requests_page():
     requests_list = load_requests()
     pending = [r for r in requests_list if not r["done"]]
     done = [r for r in requests_list if r["done"]]
-    return render_template("index.html", pending=pending, done=done)
+    return render_template("requests.html", pending=pending, done=done)
 
 
 @app.route("/add", methods=["POST"])
+@login_required
 def add():
     requests_list = load_requests()
     new_request = {
@@ -45,10 +84,12 @@ def add():
     }
     requests_list.append(new_request)
     save_requests(requests_list)
+    flash(f"Added request #{new_request['id']}!")
     return redirect(url_for("index"))
 
 
 @app.route("/done/<int:request_id>", methods=["POST"])
+@login_required
 def mark_done(request_id):
     requests_list = load_requests()
     for r in requests_list:
@@ -56,7 +97,16 @@ def mark_done(request_id):
             r["done"] = True
             break
     save_requests(requests_list)
-    return redirect(url_for("index"))
+    return redirect(url_for("requests_page"))
+
+
+@app.route("/delete/<int:request_id>", methods=["POST"])
+@login_required
+def delete_request(request_id):
+    requests_list = load_requests()
+    requests_list = [r for r in requests_list if r["id"] != request_id]
+    save_requests(requests_list)
+    return redirect(url_for("requests_page"))
 
 
 if __name__ == "__main__":

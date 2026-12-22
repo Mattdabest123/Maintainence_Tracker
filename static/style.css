@@ -1,13 +1,115 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     max-width: 700px;
-    margin: 40px auto;
-    padding: 0 16px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
     color: #222;
 }
 
 h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 0;
     margin-bottom: 24px;
+}
+
+/* --- Navigation bar --- */
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-brand {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #2c3e50;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.button-link:hover {
+    background-color: #1a252f;
+    transform: translateY(-1px);
+}
+
+/* --- Flash message banner --- */
+
+.flash {
+    background-color: #eafaf1;
+    border: 1px solid #2ecc71;
+    color: #1a7a3d;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    animation:
+        flash-in 0.35s ease-out forwards,
+        flash-out 0.5s ease-in forwards;
+    animation-delay: 0s, 2.5s;
+}
+
+.flash p {
+    margin: 0;
+}
+
+/* --- Fade/slide-up entrance animation --- */
+
+.fade-in {
+    opacity: 0;
+    animation: fade-slide-up 0.5s ease-out forwards;
+}
+
+.request-list li.fade-in:nth-child(1) { animation-delay: 0.05s; }
+.request-list li.fade-in:nth-child(2) { animation-delay: 0.1s; }
+.request-list li.fade-in:nth-child(3) { animation-delay: 0.15s; }
+.request-list li.fade-in:nth-child(4) { animation-delay: 0.2s; }
+.request-list li.fade-in:nth-child(5) { animation-delay: 0.25s; }
+.request-list li.fade-in:nth-child(n+6) { animation-delay: 0.3s; }
+
+@keyframes fade-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flash-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flash-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
 section {
@@ -35,6 +137,16 @@ section {
     padding: 8px 16px;
     font-size: 1rem;
     cursor: pointer;
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.add-form button:hover {
+    background-color: #1a252f;
+    transform: translateY(-1px);
 }
 
 .request-list {
@@ -56,6 +168,40 @@ section {
 
 .inline-form button {
     cursor: pointer;
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.inline-form button:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+/* Trash icon on Done rows: hidden until that row is hovered */
+
+.delete-form {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.done-item:hover .delete-form {
+    opacity: 1;
+}
+
+.trash-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 2px 6px;
+    transition: transform 0.15s ease;
+}
+
+.trash-btn:hover {
+    transform: scale(1.15);
 }
 
 .empty {

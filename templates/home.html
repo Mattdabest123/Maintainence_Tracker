@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Maintenance Tracker{% endblock %}
+
+{% block nav_links %}
+<a href="{{ url_for('requests_page') }}" class="button-link">View All Requests</a>
+{% endblock %}
+
+{% block content %}
+<h1 class="fade-in">Welcome, {{ session.username }}</h1>
+<p class="subtitle fade-in">Log a new maintenance request below.</p>
+
+<section class="fade-in">
+    <h2>Add a Request</h2>
+    <form action="{{ url_for('add') }}" method="post" class="add-form">
+        <label>
+            Unit
+            <input type="text" name="unit" required>
+        </label>
+        <label>
+            Description
+            <input type="text" name="description" required>
+        </label>
+        <label>
+            Priority
+            <select name="priority" id="priority-select" class="priority-select priority-medium" required>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+        </label>
+        <button type="submit">Add Request</button>
+    </form>
+</section>
+
+<script>
+    // When the dropdown's value changes, swap its CSS class so the
+    // box itself (not just the text) turns red/yellow/green.
+    const prioritySelect = document.getElementById("priority-select");
+    prioritySelect.addEventListener("change", () => {
+        prioritySelect.classList.remove("priority-high", "priority-medium", "priority-low");
+        const classByValue = {
+            High: "priority-high",
+            Medium: "priority-medium",
+            Low: "priority-low",
+        };
+        prioritySelect.classList.add(classByValue[prioritySelect.value]);
+    });
+</script>
+{% endblock %}

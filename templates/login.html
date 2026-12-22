@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Log In — Maintenance Tracker{% endblock %}
+
+{% block content %}
+<h1 class="fade-in">Log In</h1>
+<p class="subtitle fade-in">Enter any username and password to continue.</p>
+
+<section class="fade-in">
+    <form action="{{ url_for('login') }}" method="post" class="add-form">
+        <label>
+            Username
+            <input type="text" name="username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Log In</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}All Requests — Maintenance Tracker{% endblock %}
+
+{% block nav_links %}
+<a href="{{ url_for('index') }}" class="button-link">&larr; Back to Home</a>
+{% endblock %}
+
+{% block content %}
+<h1 class="fade-in">All Requests</h1>
+
+<section class="fade-in">
+    <h2>Pending ({{ pending|length }})</h2>
+    {% if pending %}
+    <ul class="request-list">
+        {% for r in pending %}
+        <li class="fade-in">
+            <span class="tag {{ r.priority|priority_class }}">{{ r.priority }}</span>
+            #{{ r.id }} — Unit {{ r.unit }} — {{ r.description }}
+            <form action="{{ url_for('mark_done', request_id=r.id) }}" method="post" class="inline-form">
+                <button type="submit">Mark Done</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No pending requests.</p>
+    {% endif %}
+</section>
+
+<section class="fade-in">
+    <h2>Done ({{ done|length }})</h2>
+    {% if done %}
+    <ul class="request-list">
+        {% for r in done %}
+        <li class="fade-in done-item">
+            <span class="tag {{ r.priority|priority_class }}">{{ r.priority }}</span>
+            #{{ r.id }} — Unit {{ r.unit }} — {{ r.description }}
+            <form action="{{ url_for('delete_request', request_id=r.id) }}" method="post"
+                  class="inline-form delete-form"
+                  onsubmit="return confirm('Delete this request permanently?');">
+                <button type="submit" class="trash-btn" aria-label="Delete request" title="Delete request">🗑</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No completed requests yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
