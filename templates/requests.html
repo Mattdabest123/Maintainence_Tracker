@@ -10,7 +10,7 @@
 <h1 class="fade-in">All Requests</h1>
 
 <section class="fade-in">
-    <h2>Pending ({{ pending|length }})</h2>
+    <h2>📋 Pending ({{ pending|length }})</h2>
     {% if pending %}
     <ul class="request-list">
         {% for r in pending %}
@@ -29,7 +29,7 @@
 </section>
 
 <section class="fade-in">
-    <h2>Done ({{ done|length }})</h2>
+    <h2>✅ Done ({{ done|length }})</h2>
     {% if done %}
     <ul class="request-list">
         {% for r in done %}

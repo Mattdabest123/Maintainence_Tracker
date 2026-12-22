@@ -2,11 +2,14 @@
 
 {% block title %}Log In — Maintenance Tracker{% endblock %}
 
-{% block content %}
-<h1 class="fade-in">Log In</h1>
-<p class="subtitle fade-in">Log in to your account.</p>
+{% block body_class %}auth-page{% endblock %}
 
-<section class="fade-in">
+{% block content %}
+<div class="auth-card fade-in">
+    <div class="auth-logo">🔧</div>
+    <h1>Log In</h1>
+    <p class="subtitle">Log in to your account.</p>
+
     <form action="{{ url_for('login') }}" method="post" class="add-form">
         <label>
             Username
@@ -18,6 +21,6 @@
         </label>
         <button type="submit">Log In</button>
     </form>
-    <p class="subtitle">Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a></p>
-</section>
+    <p class="subtitle auth-footer">Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a></p>
+</div>
 {% endblock %}
