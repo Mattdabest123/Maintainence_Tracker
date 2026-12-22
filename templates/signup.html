@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up — Maintenance Tracker{% endblock %}
+
+{% block content %}
+<h1 class="fade-in">Sign Up</h1>
+<p class="subtitle fade-in">Create an account to get started.</p>
+
+<section class="fade-in">
+    <form action="{{ url_for('signup') }}" method="post" class="add-form">
+        <label>
+            Username
+            <input type="text" name="username" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p class="subtitle">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

@@ -22,6 +22,14 @@ class RequestRow(Base):
     done = Column(Boolean, nullable=False, default=False)
 
 
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    username = Column(String, nullable=False, unique=True)
+    password_hash = Column(String, nullable=False)
+
+
 def get_session():
     """Open a fresh session pointed at whatever DB_FILE currently is.
 

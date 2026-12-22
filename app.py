@@ -8,7 +8,9 @@ data.json file.
 from functools import wraps
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
+from models import User, get_session
 from tracker import load_requests, next_id, save_requests
 
 app = Flask(__name__)
@@ -48,10 +50,45 @@ def login_required(view):
     return wrapped_view
 
 
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+
+        db_session = get_session()
+        already_exists = db_session.query(User).filter_by(username=username).first()
+        if already_exists:
+            db_session.close()
+            flash("That username is already taken.")
+            return redirect(url_for("signup"))
+
+        new_user = User(username=username, password_hash=generate_password_hash(password))
+        db_session.add(new_user)
+        db_session.commit()
+        db_session.close()
+
+        session["username"] = username
+        flash(f"Welcome, {username}! Your account was created.")
+        return redirect(url_for("index"))
+    return render_template("signup.html")
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        session["username"] = request.form["username"]
+        username = request.form["username"]
+        password = request.form["password"]
+
+        db_session = get_session()
+        user = db_session.query(User).filter_by(username=username).first()
+        db_session.close()
+
+        if user is None or not check_password_hash(user.password_hash, password):
+            flash("Incorrect username or password.")
+            return redirect(url_for("login"))
+
+        session["username"] = username
         return redirect(url_for("index"))
     return render_template("login.html")
 

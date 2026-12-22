@@ -25,10 +25,14 @@ def temp_data_file(tmp_path, monkeypatch):
 
 @pytest.fixture
 def client(temp_data_file):
-    """A Flask test client that's already logged in, using temp data."""
+    """A Flask test client with a freshly signed-up, logged-in account.
+
+    Signing up creates the account AND logs it in (one request), using
+    the same temp database as the rest of the test.
+    """
     import app as flask_app_module
 
     flask_app_module.app.config["TESTING"] = True
     with flask_app_module.app.test_client() as test_client:
-        test_client.post("/login", data={"username": "TestUser", "password": "x"})
+        test_client.post("/signup", data={"username": "TestUser", "password": "x"})
         yield test_client
