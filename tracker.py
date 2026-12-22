@@ -1,21 +1,40 @@
 """Command-line maintenance request tracker."""
 
-import json
-import os
-
-DATA_FILE = "data.json"
+from models import RequestRow, get_session
 
 
 def load_requests():
-    if not os.path.exists(DATA_FILE):
-        return []
-    with open(DATA_FILE, "r") as f:
-        return json.load(f)
+    session = get_session()
+    rows = session.query(RequestRow).all()
+    requests = [
+        {
+            "id": row.id,
+            "unit": row.unit,
+            "description": row.description,
+            "priority": row.priority,
+            "done": row.done,
+        }
+        for row in rows
+    ]
+    session.close()
+    return requests
 
 
 def save_requests(requests):
-    with open(DATA_FILE, "w") as f:
-        json.dump(requests, f, indent=2)
+    session = get_session()
+    session.query(RequestRow).delete()
+    for r in requests:
+        session.add(
+            RequestRow(
+                id=r["id"],
+                unit=r["unit"],
+                description=r["description"],
+                priority=r["priority"],
+                done=r["done"],
+            )
+        )
+    session.commit()
+    session.close()
 
 
 def next_id(requests):

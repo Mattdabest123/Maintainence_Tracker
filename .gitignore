@@ -1,4 +1,6 @@
 data.json
+maintenance.db
 .venv/
 __pycache__/
 .venv*/
+.pytest_cache/
