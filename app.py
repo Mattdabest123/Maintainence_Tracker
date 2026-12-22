@@ -93,6 +93,12 @@ def login():
     return render_template("login.html")
 
 
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.pop("username", None)
+    return redirect(url_for("login"))
+
+
 @app.route("/")
 @login_required
 def index():

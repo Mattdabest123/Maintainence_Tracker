@@ -57,3 +57,11 @@ def test_login_succeeds_with_the_right_password(temp_data_file):
 
     assert home_response.status_code == 200
     assert b"Welcome, Dave" in home_response.data
+
+
+def test_logout_locks_the_site_again(client):
+    assert client.get("/").status_code == 200
+
+    client.post("/logout")
+
+    assert client.get("/").status_code == 302

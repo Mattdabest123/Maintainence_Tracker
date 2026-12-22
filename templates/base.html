@@ -8,7 +8,14 @@
 <body>
     <nav class="top-nav fade-in">
         <span class="nav-brand">Maintenance Tracker</span>
-        {% block nav_links %}{% endblock %}
+        <div class="nav-right">
+            {% block nav_links %}{% endblock %}
+            {% if session.username %}
+            <form action="{{ url_for('logout') }}" method="post">
+                <button type="submit" class="logout-btn">Log Out</button>
+            </form>
+            {% endif %}
+        </div>
     </nav>
 
     {% with messages = get_flashed_messages() %}
